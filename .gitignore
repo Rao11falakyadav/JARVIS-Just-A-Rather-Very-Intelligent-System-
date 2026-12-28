@@ -39,3 +39,11 @@ data/audio/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Additional secret and generated-file protection
+.env.*
+!.env.example
+node_modules/
+**/node_modules/
+frontend/tsconfig.tsbuildinfo
+*.tsbuildinfo
