@@ -1,0 +1,356 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   Theme Tokens:
+   - doomsday (default visual skin): matte black, graphite, brushed metal, dark crimson
+   - stark: alternate visual skin — midnight gunmetal, arc-reactor cyan, electric blue
+   JARVIS remains the only assistant. These tokens change appearance only.
+   ============================================================================ */
+
+:root,
+:root[data-theme="doomsday"] {
+  --nv-950: 8 8 9;
+  --nv-900: 14 14 16;
+  --nv-850: 20 19 21;
+  --nv-800: 30 28 30;
+  --nv-700: 46 42 44;
+
+  /* Primary: dark crimson / blood red */
+  --pri-50: 255 244 244;
+  --pri-100: 255 224 226;
+  --pri-200: 252 190 196;
+  --pri-300: 236 142 152;
+  --pri-400: 190 58 70;
+  --pri-500: 176 42 56;
+  --pri-600: 138 28 42;
+  --pri-900: 74 16 24;
+  --pri-950: 34 8 12;
+
+  /* Secondary: brushed steel */
+  --sec-200: 228 222 218;
+  --sec-300: 186 176 170;
+  --sec-400: 154 142 136;
+  --sec-500: 108 98 94;
+
+  --hex-stroke: rgba(176, 48, 58, 0.07);
+  --glow-primary: rgba(168, 36, 48, 0.28);
+  --glow-secondary: rgba(186, 170, 162, 0.1);
+  --corner-color: rgba(214, 84, 94, 0.72);
+  --panel-border: rgba(82, 68, 70, 0.55);
+  --panel-border-hover: rgba(196, 64, 74, 0.62);
+  --panel-specular: rgba(232, 214, 208, 0.14);
+  --panel-bg-top: rgba(24, 22, 23, 0.92);
+  --panel-bg-bot: rgba(10, 10, 11, 0.96);
+  --scroll-thumb: #3d3032;
+  --scroll-track: #0a0a0b;
+  --spark-primary: #d64858;
+  --spark-secondary: #b4a49c;
+  --spark-tertiary: #8c3038;
+  --metal-line: rgba(255, 244, 240, 0.035);
+}
+
+:root[data-theme="stark"] {
+  --nv-950: 5 9 18;
+  --nv-900: 8 15 28;
+  --nv-850: 12 21 38;
+  --nv-800: 16 28 50;
+  --nv-700: 24 40 66;
+
+  /* Primary: Arc Reactor Cyan */
+  --pri-50: 236 254 255;
+  --pri-100: 207 250 254;
+  --pri-200: 165 243 252;
+  --pri-300: 103 232 249;
+  --pri-400: 34 211 238;
+  --pri-500: 6 182 212;
+  --pri-600: 8 145 178;
+  --pri-900: 22 78 99;
+  --pri-950: 8 47 73;
+
+  /* Secondary: Stark Electric Blue */
+  --sec-200: 191 219 254;
+  --sec-300: 147 197 253;
+  --sec-400: 96 165 250;
+  --sec-500: 59 130 246;
+
+  --hex-stroke: rgba(34, 211, 238, 0.065);
+  --glow-primary: rgba(34, 211, 238, 0.24);
+  --glow-secondary: rgba(59, 130, 246, 0.16);
+  --corner-color: rgba(34, 211, 238, 0.5);
+  --panel-border: rgba(56, 89, 138, 0.34);
+  --panel-border-hover: rgba(34, 211, 238, 0.42);
+  --panel-specular: rgba(148, 197, 255, 0.1);
+  --panel-bg-top: rgba(14, 24, 43, 0.84);
+  --panel-bg-bot: rgba(9, 16, 30, 0.9);
+  --scroll-thumb: #1e3150;
+  --scroll-track: #080f1c;
+  --spark-primary: #22d3ee;
+  --spark-secondary: #3b82f6;
+  --spark-tertiary: #f59e0b;
+  --metal-line: rgba(210, 232, 255, 0.03);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: rgb(var(--nv-950));
+    transition: background-color 320ms ease;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scroll-thumb);
+    border-radius: 3px;
+  }
+}
+
+/* Tactical graphite field: faint lattice, brushed metal grain, restrained crimson wash */
+.canvas-atmosphere {
+  background-color: rgb(var(--nv-950));
+  background-image:
+    radial-gradient(ellipse 72% 46% at 50% -12%, var(--glow-primary), transparent 64%),
+    radial-gradient(ellipse 38% 32% at 100% 100%, var(--glow-secondary), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 120%, rgba(0, 0, 0, 0.55), transparent 55%),
+    repeating-linear-gradient(90deg, var(--metal-line) 0 1px, transparent 1px 4px),
+    linear-gradient(30deg, var(--hex-stroke) 12%, transparent 12.5%, transparent 87%, var(--hex-stroke) 87.5%, var(--hex-stroke)),
+    linear-gradient(150deg, var(--hex-stroke) 12%, transparent 12.5%, transparent 87%, var(--hex-stroke) 87.5%, var(--hex-stroke)),
+    linear-gradient(30deg, var(--hex-stroke) 12%, transparent 12.5%, transparent 87%, var(--hex-stroke) 87.5%, var(--hex-stroke)),
+    linear-gradient(150deg, var(--hex-stroke) 12%, transparent 12.5%, transparent 87%, var(--hex-stroke) 87.5%, var(--hex-stroke));
+  background-size: 100% 100%, 100% 100%, 100% 100%, 4px 100%, 56px 96px, 56px 96px, 56px 96px, 56px 96px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 28px 48px, 28px 48px;
+}
+
+.login-grid-bg {
+  background-color: rgb(var(--nv-950));
+  background-image:
+    radial-gradient(circle at 50% 38%, var(--glow-primary), transparent 48%),
+    radial-gradient(circle at 86% 86%, var(--glow-secondary), transparent 42%),
+    radial-gradient(ellipse 80% 60% at 50% 110%, rgba(0, 0, 0, 0.5), transparent 50%),
+    repeating-linear-gradient(90deg, var(--metal-line) 0 1px, transparent 1px 4px),
+    linear-gradient(30deg, var(--hex-stroke) 12%, transparent 12.5%, transparent 87%, var(--hex-stroke) 87.5%, var(--hex-stroke)),
+    linear-gradient(150deg, var(--hex-stroke) 12%, transparent 12.5%, transparent 87%, var(--hex-stroke) 87.5%, var(--hex-stroke)),
+    linear-gradient(30deg, var(--hex-stroke) 12%, transparent 12.5%, transparent 87%, var(--hex-stroke) 87.5%, var(--hex-stroke)),
+    linear-gradient(150deg, var(--hex-stroke) 12%, transparent 12.5%, transparent 87%, var(--hex-stroke) 87.5%, var(--hex-stroke));
+  background-size: 100% 100%, 100% 100%, 100% 100%, 4px 100%, 56px 96px, 56px 96px, 56px 96px, 56px 96px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 28px 48px, 28px 48px;
+  animation: hex-drift 32s linear infinite;
+}
+
+/* Brushed-metal glass panel */
+.panel-surface {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 248, 244, 0.045), transparent 22%),
+    linear-gradient(180deg, var(--panel-bg-top) 0%, var(--panel-bg-bot) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--panel-border);
+  box-shadow:
+    inset 0 1px 0 var(--panel-specular),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 16px 36px -18px rgba(0, 0, 0, 0.85);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.panel-surface:hover {
+  border-color: var(--panel-border-hover);
+  box-shadow:
+    inset 0 1px 0 var(--panel-specular),
+    0 14px 32px -16px var(--glow-primary);
+}
+
+/* Precision Stark / Doom HUD corner brackets */
+.hud-corners::before,
+.hud-corners::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  z-index: 5;
+  transition: border-color 220ms ease, width 220ms ease, height 220ms ease;
+}
+
+.hud-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid var(--corner-color);
+  border-left: 1.5px solid var(--corner-color);
+}
+
+.hud-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid var(--corner-color);
+  border-right: 1.5px solid var(--corner-color);
+}
+
+.hud-corners:hover::before,
+.hud-corners:hover::after {
+  width: 13px;
+  height: 13px;
+}
+
+.panel-card-interactive {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.panel-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--panel-border-hover);
+  box-shadow:
+    inset 0 1px 0 var(--panel-specular),
+    0 14px 30px -16px var(--glow-primary);
+}
+
+.panel-subtle {
+  background: rgb(var(--nv-900) / 0.7);
+  border: 1px solid var(--panel-border);
+}
+
+/* ============================================================================
+   GPU-Composited Motion Primitives (transform & opacity only)
+   ============================================================================ */
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes msg-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orb-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes orb-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orb-orbit-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes orb-ripple {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+@keyframes status-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  75%, 100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes bar-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+@keyframes hex-drift {
+  0% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 28px 48px, 28px 48px; }
+  100% { background-position: 0 0, 0 0, 0 0, 0 0, 56px 96px, 56px 96px, 84px 144px, 84px 144px; }
+}
+
+@keyframes typing-dot {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.animate-page-enter { animation: page-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-panel-enter { animation: page-enter 340ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-msg-enter { animation: msg-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.stagger-1 { animation-delay: 40ms; }
+.stagger-2 { animation-delay: 85ms; }
+.stagger-3 { animation-delay: 130ms; }
+.stagger-4 { animation-delay: 175ms; }
+
+.orb-breathe { animation: orb-breathe 3.4s ease-in-out infinite; }
+.orb-spin-slow { animation: orb-orbit 22s linear infinite; }
+.orb-spin-rev { animation: orb-orbit-rev 15s linear infinite; }
+.orb-spin-fast { animation: orb-orbit 2.2s linear infinite; }
+.orb-ripple { animation: orb-ripple 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+.orb-ripple-delayed { animation: orb-ripple 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.9s infinite; }
+.status-ping-ring { animation: status-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+.bar-flow {
+  position: relative;
+  overflow: hidden;
+}
+
+.bar-flow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgb(var(--pri-400) / 0.8), rgb(var(--sec-400) / 0.55), transparent);
+  animation: bar-indeterminate 1.6s ease-in-out infinite;
+}
+
+.typing-dot-1 { animation: typing-dot 1.2s ease-in-out infinite; }
+.typing-dot-2 { animation: typing-dot 1.2s ease-in-out 0.16s infinite; }
+.typing-dot-3 { animation: typing-dot 1.2s ease-in-out 0.32s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
